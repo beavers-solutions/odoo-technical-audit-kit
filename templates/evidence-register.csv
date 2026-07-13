@@ -1,0 +1,2 @@
+id,area,question,evidence_source,collected_at,observed_fact,confidence,owner,handling_note
+E-001,backup,Can the complete Odoo system be restored?,,YYYY-MM-DD,,, ,Redact paths and identifiers before sharing

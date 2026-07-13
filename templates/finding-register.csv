@@ -1,0 +1,2 @@
+id,title,area,observed_evidence,impact,confidence,priority,recommended_action,suggested_owner,status
+F-001,Example only,backup,Evidence reference E-001,Describe business and technical impact,low,unassigned,Define a verifiable next action,unassigned,draft
