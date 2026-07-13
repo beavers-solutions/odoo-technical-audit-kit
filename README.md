@@ -1,82 +1,66 @@
-# Odoo Technical Audit Kit
+# Can you bring Odoo back when something breaks?
 
-An evidence-first framework for deciding what is safe to change in an Odoo
-system that already runs part of the business.
+A backup job can be green for months and still fail when you need it. The same
+is true of an upgrade plan, an old custom module, or an integration that has not
+been looked at since the last contractor left.
 
-This is not a generic checklist or a replacement for an engineer's judgement.
-It is a reusable way to scope and run a bounded technical assessment before a
-release, migration, handover, recovery project, or unfamiliar-client engagement.
+This kit is for the point before a risky change, handover, or client commitment:
+when someone needs a straight answer about what is known, what is not, and what
+should happen next.
 
-## When to use it
+## What you should know after the review
 
-Use the kit when one or more of these statements is true:
-
-- Backups exist, but no-one can show a tested restore path.
-- A change, migration, or upgrade feels risky because ownership and dependencies
-  are unclear.
-- Odoo is slow, unstable, or failing around workers, cron jobs, reporting,
-  PostgreSQL, or integrations.
-- A delivery partner needs an engineering view before committing to a client
+- Whether the database and filestore can be restored together, not just backed
+  up separately.
+- Which business processes would be affected by an outage or a failed change.
+- Where ownership, access, integrations, or custom code create real risk.
+- What needs fixing now, what can wait, and what needs a separate delivery
   scope.
-- The business needs a clear technical decision, not an open-ended investigation.
 
-## What a good audit returns
+It is not an open-ended investigation and it is not a promise to repair every
+problem found. The point is to make the next technical decision less of a bet.
 
-1. A stated system boundary and evidence list.
-2. Findings with impact, confidence, and a practical next action.
-3. Known unknowns rather than invented certainty.
-4. A prioritised recovery, remediation, or delivery plan.
+## Start with the questions people usually avoid
 
-The audit remains bounded. Remediation, migrations, custom-module work, and
-managed operations are separately scoped delivery work.
-
-## Framework
-
-| Phase | Decision it supports | Artefact |
+| Question | What to capture | Why it matters |
 | --- | --- | --- |
-| Intake | What must keep working and what is in scope? | [Intake template](templates/intake.md) |
-| Evidence | What is verified, assumed, or missing? | [Evidence register](templates/evidence-register.csv) |
-| Findings | What needs action first and why? | [Finding register](templates/finding-register.csv) |
-| Readout | What should be decided, fixed, or scoped next? | [Technical readout](templates/technical-readout.md) |
+| What must keep working? | [Intake](templates/intake.md) | Recovery only matters in the context of an actual business process. |
+| What can we prove? | [Evidence register](templates/evidence-register.csv) | A statement from a supplier and a verified fact are not the same thing. |
+| What needs a decision? | [Finding register](templates/finding-register.csv) | A long list of observations does not help anyone prioritise. |
+| What happens next? | [Technical readout](templates/technical-readout.md) | The owner needs a clear, bounded next step. |
 
-The [engagement boundaries](docs/engagement-boundaries.md) explain the access
-and deployment-surface constraints behind the framework.
+The [engagement boundaries](docs/engagement-boundaries.md) explain how to agree
+access and keep production safe while answering those questions.
 
-## Start here
+## A real situation, without a real client
 
-1. Copy the intake and agree the business-critical processes before asking for
-   access.
-2. Use the evidence register to separate verified facts from statements that
-   need proof.
-3. Record each finding with an impact, confidence level, owner, and next action.
-4. Write the readout so a decision-maker can approve the next safe step.
+An owner says there is a database backup and a filestore archive. Neither has
+been restored together. No one can show how long recovery takes or whether a
+critical workflow works afterwards.
 
-The [sanitised example](examples/sanitised-finding.md) illustrates the expected
-level of evidence without exposing a client system.
+That is not proof that recovery will fail. It is also not proof that it will
+work. The [sanitised finding](examples/sanitised-finding.md) shows how to record
+the gap and turn it into a concrete restore drill.
 
-## Deployment surfaces matter
+## Where Odoo runs changes what we can check
 
-The same question needs different evidence depending on how Odoo is operated:
+- **Odoo Online:** the review is about configuration, data flows, owners, and
+  controls available inside the platform.
+- **Odoo.sh:** it can also cover custom modules, builds, staging, and the
+  release path.
+- **Self-managed Odoo:** database, filestore, infrastructure, backups,
+  monitoring, access, and recovery can be reviewed as well.
 
-- **Odoo Online:** limited customisation and infrastructure access; focus on
-  configuration, data flow, owners, and supported operational controls.
-- **Odoo.sh:** custom modules and build/deployment evidence can be assessed,
-  alongside the boundary of the managed platform.
-- **Self-managed Odoo:** covers the application plus database, filestore,
-  infrastructure, backups, monitoring, access, and recovery controls.
+## What is deliberately not here
 
-## Public method, private systems
+There is no client code, production configuration, database export, credential,
+or support log in this repository. A useful review needs real evidence from the
+real system; public templates cannot replace that.
 
-This repository deliberately contains no customer source code, credentials,
-database exports, production logs, or customer-specific architecture. It shows
-the operating method behind a technical audit, not a substitute for access to a
-real system.
-
-For a scoped audit, recovery check, or partner-delivery case, see
-[Beavers Solutions Odoo services](https://beavers.solutions/services) or
-[discuss the case](https://beavers.solutions/services#contact).
+If you have a release, recovery concern, or partner-delivery case to assess,
+[tell us what is happening](https://beavers.solutions/services#contact).
 
 ## License
 
-The templates are available under the [MIT License](LICENSE). Keep any real
-client data out of public forks and examples.
+The templates are available under the [MIT License](LICENSE). Keep client data
+out of public forks and examples.
